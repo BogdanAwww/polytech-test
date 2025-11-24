@@ -1,0 +1,31 @@
+{
+  "name": "ocr-api",
+  "version": "1.0.0",
+  "description": "OCR API for extracting text from menu images",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "ocr",
+    "tesseract",
+    "image",
+    "text-extraction"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "langsmith": "^0.3.0",
+    "multer": "^2.0.0",
+    "openai": "^4.20.0",
+    "sharp": "^0.34.5",
+    "tesseract.js": "^5.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  }
+}

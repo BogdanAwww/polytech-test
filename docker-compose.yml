@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  ocr-api:
+    build:
+      context: ./ocr-api
+      dockerfile: Dockerfile
+    container_name: ocr-api
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - HOST=0.0.0.0
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - MCP_SERVER_URL=http://veggie-identification-mcp:3000/mcp
+      - LANGSMITH_API_KEY=${LANGSMITH_API_KEY:-}
+      - LANGSMITH_PROJECT=${LANGSMITH_PROJECT:-ocr-api}
+      - LANGSMITH_URL=${LANGSMITH_URL:-https://api.smith.langchain.com}
+      - LANGSMITH_TRACING=${LANGSMITH_TRACING:-true}
+    volumes:
+      - ./ocr-api:/app
+      - /app/node_modules
+    depends_on:
+      - veggie-identification-mcp
+    networks:
+      - menu-processing-network
+    restart: unless-stopped
+
+  veggie-identification-mcp:
+    build:
+      context: ./veggie-identification-mcp
+      dockerfile: Dockerfile
+    container_name: veggie-identification-mcp
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - LANGSMITH_API_KEY=${LANGSMITH_API_KEY:-}
+      - LANGSMITH_PROJECT=${LANGSMITH_PROJECT:-veggie-identification-mcp}
+      - LANGSMITH_URL=${LANGSMITH_URL:-https://api.smith.langchain.com}
+      - LANGSMITH_TRACING=${LANGSMITH_TRACING:-true}
+    volumes:
+      - ./veggie-identification-mcp:/app
+      - /app/node_modules
+    networks:
+      - menu-processing-network
+    restart: unless-stopped
+
+networks:
+  menu-processing-network:
+    driver: bridge
+
